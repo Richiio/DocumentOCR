@@ -1,4 +1,3 @@
-"""Metadata extraction using regex and pattern matching."""
 import re
 import logging
 from typing import Dict, Any, Optional, List, Tuple
@@ -42,7 +41,7 @@ class MetadataExtractor:
         ],
         "zip_code": [
             r"(?:ZIP|Postal Code|Post Code)[\s:]*([A-Z0-9\-\s]{5,})",
-            r"\b([A-Z]{2}\s\d{5}(?:[-\s]?\d{4})?)\b",  # US Zip format
+            r"\b([A-Z]{2}\s\d{5}(?:[-\s]?\d{4})?)\b",  
         ],
         "tax_id": [
             r"(?:Tax ID|TIN|SSN|EIN)[\s:]*([0-9\-]{9,})",
@@ -69,16 +68,7 @@ class MetadataExtractor:
             ]
 
     def extract(self, text: str, confidence: float = 0.0) -> Dict[str, Any]:
-        """
-        Extract metadata fields from text.
-        
-        Args:
-            text: OCR extracted text
-            confidence: OCR confidence score
-            
-        Returns:
-            Dictionary with extracted fields and confidence scores
-        """
+
         result = {
             "extracted_fields": {},
             "extraction_confidence": confidence,
@@ -147,7 +137,7 @@ class MetadataExtractor:
             except ValueError:
                 continue
         
-        return value  # Return as-is if no format matches
+        return value  
 
     @staticmethod
     def _clean_phone(value: str) -> str:
