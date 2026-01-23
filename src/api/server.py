@@ -1,4 +1,3 @@
-"""FastAPI REST API for document OCR pipeline."""
 import logging
 from typing import Optional, List
 from pathlib import Path
