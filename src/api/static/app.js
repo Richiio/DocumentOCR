@@ -1,8 +1,3 @@
-/**
- * Document OCR Frontend - JavaScript Application
- * Handles file upload, API communication, and result display
- */
-
 class DocumentOCRApp {
     constructor() {
         this.apiBaseUrl = '/api';
