@@ -1,4 +1,3 @@
-"""Main pipeline orchestrator with error handling."""
 import logging
 import json
 from typing import Dict, Any, Optional
@@ -24,13 +23,6 @@ class DocumentOCRPipeline:
     """Production-ready document OCR and metadata extraction pipeline."""
     
     def __init__(self, use_paddle: bool = True, use_gpu: bool = False):
-        """
-        Initialize the pipeline.
-        
-        Args:
-            use_paddle: Use PaddleOCR (True) or Tesseract (False)
-            use_gpu: Use GPU acceleration (deprecated - not supported in current PaddleOCR)
-        """
         self.preprocessor = ImagePreprocessor()
         self.ocr_engine = OCREngine(use_paddle=use_paddle)
         self.extractor = MetadataExtractor()
@@ -41,19 +33,7 @@ class DocumentOCRPipeline:
                         extract_metadata: bool = True,
                         save_output: bool = False,
                         output_path: Optional[str] = None) -> Dict[str, Any]:
-        """
-        Process a single document (first page only).
-        
-        Args:
-            image_path: Path to document image
-            preprocess: Apply image preprocessing
-            extract_metadata: Extract metadata fields
-            save_output: Save results to JSON file
-            output_path: Path to save JSON output
-            
-        Returns:
-            Dictionary with OCR and metadata results
-        """
+                            
         result = {
             "status": "success",
             "source_file": str(image_path),
@@ -141,17 +121,7 @@ class DocumentOCRPipeline:
 
     def process_batch(self, image_paths: list, save_outputs: bool = False,
                      output_dir: Optional[str] = None) -> Dict[str, Any]:
-        """
-        Process multiple documents.
-        
-        Args:
-            image_paths: List of image file paths
-            save_outputs: Save individual results to JSON
-            output_dir: Directory to save results
-            
-        Returns:
-            Dictionary with batch results and statistics
-        """
+
         batch_result = {
             "total_documents": len(image_paths),
             "successful": 0,
