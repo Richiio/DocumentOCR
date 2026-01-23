@@ -1,6 +1,4 @@
-# Document OCR & Metadata Extraction Pipeline
-
-Production-ready document OCR and metadata extraction system using open-source tools only. Designed for first-page-only extraction with confidence scoring, error handling, and API integration.
+# Document OCR
 
 ## Architecture Overview
 
@@ -25,46 +23,14 @@ Production-ready document OCR and metadata extraction system using open-source t
 
 ## Technology Stack
 
-| Component | Technology | Choice Rationale |
-|-----------|-----------|-----------------|
-| **OCR Engine** | PaddleOCR (primary) + Tesseract (fallback) | Best accuracy, multi-language support, lightweight |
-| **Image Processing** | OpenCV | Industry standard, high performance |
-| **Metadata Extraction** | Regex + Pattern matching | Lightweight, zero ML overhead, deterministic |
-| **Framework** | FastAPI | Modern async, auto-documentation, validation |
-| **Validation** | Pydantic | Type safety, auto-validation |
-| **Testing** | Pytest | Comprehensive test coverage |
-
-## Features
-
-### ✅ Core Capabilities
-- **First-page-only OCR**: Efficiently processes only the first page of documents
-- **Multi-language support**: PaddleOCR supports 80+ languages
-- **Confidence scoring**: Per-region and document-level confidence metrics
-- **Robust error handling**: Graceful degradation with fallback OCR engine
-- **Structured metadata extraction**: 10+ built-in field patterns
-  - Invoice numbers
-  - Dates (auto-normalized to ISO format)
-  - Amounts (currency formatting)
-  - Email addresses
-  - Phone numbers
-  - Company/Customer names
-  - Addresses
-  - ZIP codes
-  - Tax IDs
-
-### 🔧 Advanced Features
-- **Image preprocessing**:
-  - Automatic denoise filtering
-  - Contrast enhancement (CLAHE)
-  - Sharpening
-  - Deskew correction
-  - Smart upscaling
-- **Batch processing**: Process multiple documents efficiently
-- **Custom field extraction**: Define custom regex patterns
-- **Confidence assessment**: Risk-based recommendations (auto-accept/review)
-- **REST API**: FastAPI with async support
-- **Comprehensive logging**: Detailed operation tracking
-- **Benchmarking suite**: Speed, accuracy, and reliability metrics
+| Component | Technology | 
+|-----------|-----------|
+| **OCR Engine** | PaddleOCR (primary) + Tesseract (fallback) |
+| **Image Processing** | OpenCV | 
+| **Metadata Extraction** | Regex + Pattern matching |
+| **Framework** | FastAPI | 
+| **Validation** | Pydantic |
+| **Testing** | Pytest |
 
 ## Installation
 
@@ -75,7 +41,7 @@ Production-ready document OCR and metadata extraction system using open-source t
 
 ### Setup
 
-1. **Clone repository** (or create from this structure):
+1. **Clone repository**:
 ```bash
 cd /Users/richiio/Desktop/DocumentOCR
 ```
@@ -91,7 +57,7 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-4. **Optional: Install Tesseract** (for fallback support):
+4. **Install Tesseract**:
 ```bash
 # macOS
 brew install tesseract
@@ -130,25 +96,6 @@ print(f"Extracted Fields: {result['metadata']['extracted_fields']}")
 print(f"Recommendation: {result['confidence_assessment']['recommendation']}")
 ```
 
-### Batch Processing
-
-```python
-image_paths = [
-    "invoice1.jpg",
-    "invoice2.jpg",
-    "invoice3.jpg"
-]
-
-batch_result = pipeline.process_batch(
-    image_paths,
-    save_outputs=True,
-    output_dir="results/"
-)
-
-print(f"Successful: {batch_result['successful']}/{batch_result['total_documents']}")
-print(f"Avg OCR Confidence: {batch_result['statistics']['average_ocr_confidence']}")
-```
-
 ### REST API
 
 ```bash
@@ -166,67 +113,6 @@ curl -X POST "http://localhost:8000/extract" \
 
 # API documentation
 # Open http://localhost:8000/docs in browser
-```
-
-### Custom Field Extraction
-
-```python
-from src.extraction.metadata_extractor import MetadataExtractor
-
-extractor = MetadataExtractor()
-
-# Standard extraction
-result = extractor.extract(ocr_text, confidence=0.85)
-print(result['extracted_fields'])
-
-# Custom field
-value, confidence = extractor.extract_custom_field(
-    text="Project Code: PROJ-2024-001",
-    field_name="project_code",
-    pattern=r"Project Code:\s*([A-Z0-9\-]+)"
-)
-```
-
-## Output Format
-
-### Single Document Result
-```json
-{
-  "status": "success",
-  "source_file": "invoice.jpg",
-  "ocr_results": {
-    "full_text": "Invoice #INV-001 Date: 01/15/2024...",
-    "confidence": 0.9234,
-    "num_text_regions": 45,
-    "detailed_regions": [
-      {
-        "text": "Invoice",
-        "confidence": 0.9876,
-        "bbox": [[10, 20], [50, 20], [50, 35], [10, 35]]
-      }
-    ]
-  },
-  "metadata": {
-    "extracted_fields": {
-      "invoice_number": "INV-001",
-      "date": "2024-01-15",
-      "amount": "1500.00",
-      "email": "contact@company.com"
-    },
-    "field_confidences": {
-      "invoice_number": 0.98,
-      "date": 0.95,
-      "amount": 0.92,
-      "email": 0.99
-    }
-  },
-  "confidence_assessment": {
-    "ocr_quality": "high",
-    "metadata_quality": "high",
-    "overall_confidence": 0.8934,
-    "recommendation": "auto_accept"
-  }
-}
 ```
 
 ### Batch Result
@@ -285,7 +171,7 @@ All errors are logged and included in results for debugging.
 
 ## Benchmarks
 
-### Performance (Typical)
+### Performance
 ```
 Document Size: 1-2 MB
 Average Processing Time: 2-4 seconds per document
@@ -293,7 +179,7 @@ Throughput: 15-30 documents/minute
 Memory: ~400MB (PaddleOCR model cache)
 ```
 
-### Accuracy (Typical)
+### Accuracy
 ```
 Invoice Documents:
   Character Error Rate: 1-2%
@@ -544,59 +430,11 @@ export TESSDATA_PREFIX=/usr/local/share/tessdata
 brew install tesseract
 ```
 
-## Production Deployment
-
-### Docker Support
-```dockerfile
-FROM python:3.10-slim
-
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install -r requirements.txt
-
-COPY src/ src/
-EXPOSE 8000
-
-CMD ["uvicorn", "src.api.server:app", "--host", "0.0.0.0"]
-```
-
-### Kubernetes Deployment
-```yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: ocr-service
-spec:
-  replicas: 3
-  template:
-    spec:
-      containers:
-      - name: ocr
-        image: ocr-pipeline:latest
-        ports:
-        - containerPort: 8000
-        resources:
-          limits:
-            memory: "2Gi"
-            cpu: "1"
-```
-
-### Health Monitoring
-```python
-# Add to your monitoring system
-import requests
-
-response = requests.get("http://localhost:8000/health")
-assert response.status_code == 200
-```
-
 ## Contributing
 
 Improvements welcome! Key areas:
 - [ ] Add support for more document types (forms, receipts)
-- [ ] Implement table extraction
 - [ ] Add handwriting OCR support
-- [ ] GPU acceleration optimization
 - [ ] Multi-language benchmarking
 
 ## License
@@ -610,9 +448,3 @@ For issues or questions:
 2. Review test cases in `tests/`
 3. Check examples in `examples.py`
 4. Review logs for detailed error info
-
----
-
-**Last Updated:** January 2026  
-**Tested On:** macOS, Linux, Windows  
-**Python Version:** 3.8+
