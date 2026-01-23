@@ -1,0 +1,4 @@
+Test Invoice
+Amount: $123.45
+Date: 2024-01-15
+Customer: John Doe

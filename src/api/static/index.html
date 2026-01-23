@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Document OCR - Extract text and metadata from documents using advanced OCR technology">
+    <meta name="theme-color" content="#2563eb">
+    
+    <title>Document OCR - Extract Text & Metadata</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>📄 Document OCR</h1>
+            <p>Upload your documents to extract text and metadata using advanced OCR technology</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="main-grid">
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <div class="upload-area" id="upload-area">
+                    <span class="upload-icon">📤</span>
+                    <h2>Upload Document</h2>
+                    <p>Drag and drop your document here or click to browse</p>
+                    <p style="font-size: 0.85rem; color: #9ca3af; margin-bottom: 15px;">
+                        Supported: PNG, JPG, BMP, TIFF, PDF (up to 50MB)
+                    </p>
+                    <div class="upload-actions">
+                        <button class="upload-button" id="upload-button">Choose File</button>
+                        <button class="upload-button" style="background: #6b7280;" onclick="location.href='/docs'" title="View API Documentation">API Docs</button>
+                    </div>
+                    <input type="file" id="file-input" accept=".png,.jpg,.jpeg,.bmp,.tiff,.pdf" />
+                </div>
+
+                <div class="file-name" id="file-name">No file selected</div>
+
+                <div class="processing-spinner hidden" id="processing-spinner">
+                    <div class="spinner"></div>
+                    <span class="spinner-text">Processing document...</span>
+                </div>
+            </div>
+
+            <!-- Placeholder for Results (on mobile, will stack) -->
+            <div id="result-container" class="results-section hidden">
+                <div class="results-header">
+                    <h2>Extraction Results</h2>
+                    <div class="results-actions">
+                        <button class="btn hidden" id="download-button" title="Download results as JSON">
+                            💾 Download
+                        </button>
+                        <button class="btn" id="reset-button" title="Clear and start over">
+                            🔄 Reset
+                        </button>
+                    </div>
+                </div>
+                <div class="results-content">
+                    <!-- Extracted Text -->
+                    <div class="text-section">
+                        <h3>Extracted Text</h3>
+                        <div class="extracted-text" id="extracted-text"></div>
+                    </div>
+
+                    <!-- Metadata Fields -->
+                    <div class="metadata-section">
+                        <h3>Metadata Fields</h3>
+                        <div class="metadata-container" id="metadata-container"></div>
+                    </div>
+
+                    <!-- Confidence Assessment -->
+                    <div class="confidence-section">
+                        <div class="confidence-info" id="confidence-info"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
