@@ -1,4 +1,3 @@
-"""Generate sample documents for testing and benchmarking."""
 from PIL import Image, ImageDraw, ImageFont
 from pathlib import Path
 import json
