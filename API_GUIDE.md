@@ -48,20 +48,3 @@ All responses are JSON with consistent structure:
 2. **Disable Preprocessing**: If images are already high-quality, set `preprocess=false`
 3. **GPU Acceleration**: Enable GPU for processing 100+ documents
 4. **Caching**: Implement client-side caching for identical documents
-
-## Production Deployment
-
-### Security Checklist
-- [ ] Enable API authentication (API key or JWT)
-- [ ] Implement rate limiting
-- [ ] Use HTTPS/TLS
-- [ ] Validate file uploads
-- [ ] Implement CORS properly
-- [ ] Add request logging
-- [ ] Monitor resource usage
-
-### Scaling
-- Use multiple API workers (uvicorn with --workers)
-- Load balance with nginx/HAProxy
-- Use message queue for async processing (Celery)
-- Cache OCR results in Redis
