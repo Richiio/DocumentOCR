@@ -172,65 +172,6 @@ DocumentOCR/
 └── README.md                    # This file
 ```
 
-## Performance Optimization
-
-### Image Optimization
-```python
-# For faster processing, downscale large images
-from PIL import Image
-
-img = Image.open("large_document.jpg")
-if max(img.size) > 3000:
-    img.thumbnail((3000, 3000))
-    img.save("optimized.jpg")
-```
-
-### Batch Processing
-```python
-# Process in parallel batches
-from concurrent.futures import ThreadPoolExecutor
-
-with ThreadPoolExecutor(max_workers=4) as executor:
-    results = list(executor.map(pipeline.process_document, image_paths))
-```
-
-### Memory Management
-```python
-# Clear OCR cache for very large batches
-import gc
-for i, image_path in enumerate(image_paths):
-    pipeline.process_document(image_path)
-    if i % 100 == 0:
-        gc.collect()
-```
-
-## Troubleshooting
-
-### PaddleOCR Installation Issues
-```bash
-# If PaddleOCR fails to install, try CPU-only version
-pip install paddlepaddle -i https://mirror.baidu.com/pypi/simple
-```
-
-### Out of Memory
-```python
-# Reduce model size or disable GPU
-pipeline = DocumentOCRPipeline(use_paddle=True, use_gpu=False)
-
-# Process in smaller batches
-for batch in chunks(image_paths, 10):
-    batch_result = pipeline.process_batch(batch)
-```
-
-### Tesseract Not Found
-```bash
-# macOS
-export TESSDATA_PREFIX=/usr/local/share/tessdata
-
-# Or install via Homebrew
-brew install tesseract
-```
-
 ## Contributing
 
 Improvements welcome! Key areas:
