@@ -1,4 +1,3 @@
-"""Benchmark utilities for accuracy and performance testing."""
 import time
 import json
 from pathlib import Path
@@ -10,9 +9,7 @@ from src.pipeline import DocumentOCRPipeline
 
 logger = logging.getLogger(__name__)
 
-
 class BenchmarkSuite:
-    """Run comprehensive benchmarks on OCR pipeline."""
     
     def __init__(self, pipeline: DocumentOCRPipeline = None):
         """Initialize benchmark suite."""
@@ -25,16 +22,7 @@ class BenchmarkSuite:
     
     def benchmark_processing_speed(self, image_paths: List[str], 
                                    num_runs: int = 3) -> Dict[str, float]:
-        """
-        Benchmark processing speed.
-        
-        Args:
-            image_paths: List of image paths to process
-            num_runs: Number of iterations
-            
-        Returns:
-            Dictionary with timing statistics
-        """
+                                       
         print("Running speed benchmark...")
         times = []
         
@@ -66,15 +54,6 @@ class BenchmarkSuite:
         return stats
     
     def benchmark_accuracy(self, test_cases: List[Dict]) -> Dict[str, float]:
-        """
-        Benchmark accuracy against ground truth.
-        
-        Args:
-            test_cases: List of dicts with 'image_path' and 'expected_text'
-            
-        Returns:
-            Dictionary with accuracy metrics
-        """
         print("Running accuracy benchmark...")
         
         metrics = {
@@ -134,15 +113,7 @@ class BenchmarkSuite:
         return aggregated
     
     def benchmark_metadata_extraction(self, test_cases: List[Dict]) -> Dict[str, any]:
-        """
-        Benchmark metadata extraction accuracy.
         
-        Args:
-            test_cases: List of dicts with 'image_path' and 'expected_fields'
-            
-        Returns:
-            Dictionary with extraction metrics
-        """
         print("Running metadata extraction benchmark...")
         
         metrics = {
@@ -206,15 +177,7 @@ class BenchmarkSuite:
         return aggregated
     
     def benchmark_error_recovery(self, image_paths: List[str]) -> Dict[str, any]:
-        """
-        Test error handling and recovery.
-        
-        Args:
-            image_paths: List of image paths
-            
-        Returns:
-            Dictionary with error handling metrics
-        """
+
         print("Running error recovery benchmark...")
         
         metrics = {
@@ -258,11 +221,7 @@ class BenchmarkSuite:
     @staticmethod
     def _calculate_error_rate(extracted: str, expected: str, 
                              metric: str = "word") -> float:
-        """
-        Calculate Character Error Rate (CER) or Word Error Rate (WER).
-        
-        Uses Levenshtein distance.
-        """
+
         from difflib import SequenceMatcher
         
         if metric == "word":
