@@ -1,4 +1,3 @@
-"""Main entry point for the OCR pipeline."""
 import sys
 import argparse
 import logging
