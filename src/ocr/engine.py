@@ -91,7 +91,12 @@ class OCREngine:
         if len(image.shape) == 2:
             image = cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
         
-        results = self.paddle_ocr.ocr(image, cls=True)
+        # Call ocr without cls parameter (not supported in all versions)
+        try:
+            results = self.paddle_ocr.ocr(image, cls=True)
+        except TypeError:
+            # Fallback for versions that don't support cls parameter
+            results = self.paddle_ocr.ocr(image)
         
         ocr_results = []
         all_text = []

@@ -2,7 +2,6 @@ import cv2
 import numpy as np
 from typing import Tuple
 from pathlib import Path
-from pdf2image import convert_from_path
 import tempfile
 
 
@@ -13,7 +12,7 @@ class ImagePreprocessor:
     def load_image(image_path: str) -> np.ndarray:
         """Load image from file. Handles both images and PDFs."""
         file_ext = Path(image_path).suffix.lower()
-        
+
         if file_ext == '.pdf':
             # Convert PDF to image
             try:
@@ -25,14 +24,19 @@ class ImagePreprocessor:
                 img = np.array(images[0])
                 # Convert RGB to BGR for OpenCV
                 img = cv2.cvtColor(img, cv2.COLOR_RGB2BGR)
-            except ImportError:
-                raise ValueError(f"pdf2image not available. Cannot process PDF: {image_path}")
+            except ImportError as e:
+                raise ValueError(f"pdf2image library not available. Please install with: pip install pdf2image\n"
+                               f"Also ensure poppler is installed: brew install poppler\n"
+                               f"Cannot process PDF: {image_path}")
+            except Exception as e:
+                raise ValueError(f"Failed to process PDF {image_path}: {str(e)}\n"
+                               f"Make sure poppler is installed: brew install poppler")
         else:
             # Load regular image file
             img = cv2.imread(image_path)
             if img is None:
                 raise ValueError(f"Could not load image: {image_path}")
-        
+
         return img
 
     @staticmethod
