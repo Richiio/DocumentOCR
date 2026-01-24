@@ -1,0 +1,56 @@
+{
+  "invoice_sample.jpg": {
+    "expected_text_keywords": [
+      "invoice",
+      "inv-2024-001234",
+      "john smith",
+      "2700.00",
+      "acme corporation"
+    ],
+    "expected_fields": {
+      "invoice_number": "INV-2024-001234",
+      "date": "2024-01-15",
+      "customer_name": "John Smith",
+      "company_name": "Acme Corporation",
+      "email": "john.smith@company.com",
+      "phone": "+1-555-123-4567",
+      "amount": "2700.00",
+      "tax_id": "12-3456789",
+      "address": "123 Main Street",
+      "zip_code": "10001"
+    }
+  },
+  "receipt_sample.jpg": {
+    "expected_text_keywords": [
+      "receipt",
+      "shop save",
+      "28.04",
+      "maria",
+      "visa"
+    ],
+    "expected_fields": {
+      "company_name": "Shop & Save #12345",
+      "date": "2024-01-20",
+      "amount": "28.04",
+      "phone": "+1-555-111-2222",
+      "address": "789 Oak Lane",
+      "zip_code": "60601"
+    }
+  },
+  "po_sample.jpg": {
+    "expected_text_keywords": [
+      "purchase order",
+      "po-2024-009876",
+      "abc manufacturing",
+      "4462.50"
+    ],
+    "expected_fields": {
+      "company_name": "ABC Manufacturing Company",
+      "date": "2024-01-10",
+      "amount": "4462.50",
+      "phone": "+1-313-555-0123",
+      "email": "robert.johnson@abcmfg.com",
+      "tax_id": "38-1234567"
+    }
+  }
+}

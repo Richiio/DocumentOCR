@@ -33,7 +33,7 @@ if static_dir.exists():
     app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
 
 # Initialize pipeline
-pipeline = DocumentOCRPipeline(use_paddle=True)
+pipeline = DocumentOCRPipeline(use_paddle=False)
 
 
 # Pydantic models for request/response validation
