@@ -69,52 +69,6 @@ sudo apt-get install tesseract-ocr
 # Download from: https://github.com/UB-Mannheim/tesseract/wiki
 ```
 
-## Quick Start
-
-### Single Document Processing
-
-```python
-from src.pipeline import DocumentOCRPipeline
-import json
-
-# Initialize pipeline
-pipeline = DocumentOCRPipeline(use_paddle=True, use_gpu=False)
-
-# Process a document
-result = pipeline.process_document(
-    "path/to/invoice.jpg",
-    preprocess=True,
-    extract_metadata=True,
-    save_output=True,
-    output_path="result.json"
-)
-
-# Access results
-print(f"Status: {result['status']}")
-print(f"OCR Confidence: {result['ocr_results']['confidence']}")
-print(f"Extracted Fields: {result['metadata']['extracted_fields']}")
-print(f"Recommendation: {result['confidence_assessment']['recommendation']}")
-```
-
-### REST API
-
-```bash
-# Start server
-python -m uvicorn src.api.server:app --reload --host 0.0.0.0 --port 8000
-
-# Health check
-curl http://localhost:8000/health
-
-# Extract from single document
-curl -X POST "http://localhost:8000/extract" \
-  -F "file=@invoice.jpg" \
-  -F "preprocess=true" \
-  -F "extract_metadata=true"
-
-# API documentation
-# Open http://localhost:8000/docs in browser
-```
-
 ## Confidence Scoring
 
 The system provides multi-level confidence assessment:
@@ -182,11 +136,3 @@ Improvements welcome! Key areas:
 ## License
 
 Open source - use freely in commercial projects.
-
-## Support
-
-For issues or questions:
-1. Check [troubleshooting](#troubleshooting) section
-2. Review test cases in `tests/`
-3. Check examples in `examples.py`
-4. Review logs for detailed error info
