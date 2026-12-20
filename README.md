@@ -42,9 +42,6 @@
 ### Setup
 
 1. **Clone repository**:
-```bash
-cd /Users/richiio/Desktop/DocumentOCR
-```
 
 2. **Create virtual environment**:
 ```bash
